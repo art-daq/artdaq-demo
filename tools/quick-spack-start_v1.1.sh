@@ -368,7 +368,7 @@ echo ...done with check for Toy
 alias rawEventDump="if [[ -n \\\$SETUP_TRACE ]]; then unsetup TRACE ; echo Disabling TRACE so that it will not affect rawEventDump output ; sleep 1; fi; art -c rawEventDump.fcl"
 alias mpd="spack mpd"
 
-alias mb="spack mpd build -j\$BUILD_J;spack mpd install"
+alias mb="spack mpd build -j\$BUILD_J;spack mpd install --incremental"
 alias mz="spack mpd z;spack mpd build -j\$BUILD_J;spack mpd install"
 
 function mtidy() {
@@ -377,20 +377,20 @@ function mtidy() {
   if ! [ -d styleguide ]; then
     git clone https://github.com/art-daq/styleguide.git
   fi
-  if [ `grep -c COMPILE_COMMANDS srcs/CMakeLists.txt` -eq 0 ]; then
+  if [ \`grep -c COMPILE_COMMANDS srcs/CMakeLists.txt\` -eq 0 ]; then
     sed -i '/^project/a\set(CMAKE_EXPORT_COMPILE_COMMANDS ON)' srcs/CMakeLists.txt
     echo "Building to generate compile commands..."
-    spack mpd build -G Ninja -j\$CETPKG_J &>/dev/null
+    spack mpd build -j\$CETPKG_J &>/dev/null
   fi
   for relpath in \$@;do
-    path=`realpath --relative-to=\$base \$relpath`
+    path=\`realpath --relative-to=\$base \$relpath\`
     styleguide/cpplint/dune-cpp-style-check.sh build \$path
   done
   popd &>/dev/null
 }
 function mlint() {
   base=$Base
-  path=\`realpath --relative-to=\$base $1\`
+  path=\`realpath --relative-to=\$base \$1\`
   pushd \$base &>/dev/null
   if ! [ -d styleguide ]; then
     git clone https://github.com/art-daq/styleguide.git
