@@ -206,7 +206,7 @@ void demo::WFViewer::getXYDims_()
 		while (num_x_plots_ > max_num_x_plots_)
 		{
 			num_x_plots_--;
-			num_y_plots_ = static_cast<size_t>(ceil(id_to_index_.size() / num_x_plots_));
+			num_y_plots_ = static_cast<size_t>(ceil(id_to_index_.size() / static_cast<double>(num_x_plots_)));
 		}
 	}
 	TLOG(TLVL_DEBUG) << "id count: " << id_to_index_.size() << ", num_x_plots_: " << num_x_plots_ << " / " << max_num_x_plots_ << ", num_y_plots_: " << num_y_plots_ << " / " << max_num_y_plots_;
@@ -373,12 +373,12 @@ void demo::WFViewer::analyze(art::Event const& e)
 			case FragmentType::TOY1:
 				toyPtr = std::make_unique<ToyFragment>(frag);
 				total_adc_values = toyPtr->total_adc_values();
-				max_adc_count = static_cast<size_t>(pow(2, frag.template metadata<ToyFragment::Metadata>()->num_adc_bits) - 1);
+				max_adc_count = static_cast<size_t>(pow(2, static_cast<double>(frag.template metadata<ToyFragment::Metadata>()->num_adc_bits)) - 1);
 				break;
 			case FragmentType::TOY2:
 				toyPtr = std::make_unique<ToyFragment>(frag);
 				total_adc_values = toyPtr->total_adc_values();
-				max_adc_count = static_cast<size_t>(pow(2, frag.template metadata<ToyFragment::Metadata>()->num_adc_bits) - 1);
+				max_adc_count = static_cast<size_t>(pow(2, static_cast<double>(frag.template metadata<ToyFragment::Metadata>()->num_adc_bits)) - 1);
 				break;
 			default:
 				throw cet::exception("Error in WFViewer: unknown fragment type supplied");

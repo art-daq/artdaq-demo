@@ -117,7 +117,7 @@ void DemoDataProducer::produce(art::Event& event)
 	std::vector<int> arr;
 	for (size_t ii = 0; ii < data_array_size_; ++ii)
 	{
-		arr.push_back(eventNumber + ii);
+		arr.push_back(eventNumber + ii); // NOLINT
 	}
 	auto prod_event = std::make_unique<DemoDataProduct>("event-" + std::to_string(eventNumber), arr);
 	DemoDataProduct prod_subrun("event-" + std::to_string(eventNumber), arr);

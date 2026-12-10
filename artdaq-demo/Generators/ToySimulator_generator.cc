@@ -121,7 +121,7 @@ bool demo::ToySimulator::getNext_(artdaq::FragmentPtrs& frags)
 		// GetRequest methods (controlled by the LAZY_MODEL pre-processor variable).
 		if (lazy_mode_)
 		{
-#define LAZY_MODEL 0  // NOLINT(build/define_used)
+#define LAZY_MODEL 0  // NOLINT
 #if LAZY_MODEL == 0
 
 			auto requests = GetRequestBuffer();

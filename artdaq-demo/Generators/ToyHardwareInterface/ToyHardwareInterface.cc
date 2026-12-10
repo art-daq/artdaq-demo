@@ -288,13 +288,13 @@ std::chrono::steady_clock::time_point ToyHardwareInterface::next_trigger_time_()
 size_t ToyHardwareInterface::bytes_to_nWords_(size_t bytes)
 {
 	if (bytes < sizeof(demo::ToyFragment::Header)) return 0;
-	return ceil((bytes - sizeof(demo::ToyFragment::Header)) / static_cast<double>(sizeof(demo::ToyFragment::Header::data_t)));
+	return ceil(static_cast<double>(bytes - sizeof(demo::ToyFragment::Header)) / static_cast<double>(sizeof(demo::ToyFragment::Header::data_t)));
 }
 
 size_t ToyHardwareInterface::bytes_to_nADCs_(size_t bytes)
 {
 	if (bytes < sizeof(demo::ToyFragment::Header)) return 0;
-	return ceil((bytes - sizeof(demo::ToyFragment::Header)) / static_cast<double>(sizeof(demo::ToyFragment::adc_t)));
+	return ceil(static_cast<double>(bytes - sizeof(demo::ToyFragment::Header)) / static_cast<double>(sizeof(demo::ToyFragment::adc_t)));
 }
 
 size_t ToyHardwareInterface::maxADCcounts_()

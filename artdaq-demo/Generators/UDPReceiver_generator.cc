@@ -100,7 +100,7 @@ bool demo::UDPReceiver::getNext_(artdaq::FragmentPtrs &frags)
 		{
 			return false;
 		}
-		struct pollfd ufds[1];
+		struct pollfd ufds[1]; // NOLINT
 		ufds[0].fd = datasocket_;
 		ufds[0].events = POLLIN | POLLPRI;
 
@@ -110,7 +110,7 @@ bool demo::UDPReceiver::getNext_(artdaq::FragmentPtrs &frags)
 			// std::cout << "revents: " << ufds[0].revents << ", " << ufds[1].revents << std::endl;
 			if (ufds[0].revents == POLLIN || ufds[0].revents == POLLPRI)
 			{
-				uint8_t peekBuffer[2];
+				uint8_t peekBuffer[2]; // NOLINT
 				socklen_t addr_len = sizeof(si_data_);
 				recvfrom(datasocket_, peekBuffer, sizeof(peekBuffer), MSG_PEEK, reinterpret_cast<struct sockaddr *>(&si_data_),  // NOLINT(runtime/casting,cppcoreguidelines-pro-type-reinterpret-cast)
 				         &addr_len);

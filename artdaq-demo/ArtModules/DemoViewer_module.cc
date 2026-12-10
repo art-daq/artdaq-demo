@@ -232,7 +232,7 @@ void DemoViewer::getXYDims_()
 		while (num_x_plots_ > max_num_x_plots_)
 		{
 			num_x_plots_--;
-			num_y_plots_ = static_cast<size_t>(ceil(id_to_index_.size() / num_x_plots_));
+			num_y_plots_ = static_cast<size_t>(ceil(id_to_index_.size() / static_cast<double>(num_x_plots_)));
 		}
 	}
 	TLOG(TLVL_DEBUG) << "id count: " << id_to_index_.size() << ", num_x_plots_: " << num_x_plots_ << " / " << max_num_x_plots_ << ", num_y_plots_: " << num_y_plots_ << " / " << max_num_y_plots_;
