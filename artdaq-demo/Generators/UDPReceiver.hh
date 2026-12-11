@@ -67,9 +67,9 @@ enum class DataType : uint8_t
  */
 struct CommandPacket
 {
-	CommandType type;    ///< The type of this CommandPacket
-	uint8_t dataSize;    ///< How many words of data are in the packet
-	uint64_t address;    ///< The destination of the CommandPacket
+	CommandType type;  ///< The type of this CommandPacket
+	uint8_t dataSize;  ///< How many words of data are in the packet
+	uint64_t address;  ///< The destination of the CommandPacket
 	// NOLINTNEXTLINE
 	uint64_t data[182];  ///< The data for the CommandPacket
 };
