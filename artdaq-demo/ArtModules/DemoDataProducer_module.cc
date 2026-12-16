@@ -18,7 +18,7 @@
 #include <iostream>
 #include <string>
 
-#include "trace.h"
+#include "TRACE/trace.h"
 #define TRACE_NAME "DemoDataProducer"
 
 namespace demo {
